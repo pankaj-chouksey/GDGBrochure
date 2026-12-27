@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-gdg-blue: #4285F4;
+  --color-gdg-red: #EA4335;
+  --color-gdg-yellow: #FBBC05;
+  --color-gdg-green: #34A853;
+  --color-gdg-navy: #17233B;
+  --color-gdg-bg: #F8F9FC;
+  --color-gdg-surface: #FFFFFF;
+  --color-gdg-text: #424A57;
+  --color-gdg-muted: #667085;
+  --color-gdg-border: #E5E9F2;
+
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F9FC;
+    color: #424A57;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F8F9FC;
+    color: #424A57;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #17233B;
+    letter-spacing: -0.03em;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+/* Subtle architectural dot grid for editorial sections */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(23, 35, 59, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-dot-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Subtle horizontal grid lines */
+.bg-hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 35, 59, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 35, 59, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Premium shadow presets */
+.shadow-soft {
+  box-shadow: 0 20px 50px -24px rgba(23, 35, 59, 0.14);
+}
+
+.shadow-card {
+  box-shadow:
+    0 1px 2px rgba(23, 35, 59, 0.04),
+    0 14px 36px -20px rgba(23, 35, 59, 0.1);
+}
+
+.shadow-card-hover {
+  box-shadow:
+    0 2px 6px rgba(23, 35, 59, 0.05),
+    0 24px 48px -22px rgba(23, 35, 59, 0.18);
+}
+
+/* 3D Hero floating object lighting */
+.orb-blue {
+  background: radial-gradient(circle at 32% 28%, #8FB8FF 0%, #4285F4 48%, #2159BA 100%);
+  box-shadow:
+    inset -12px -18px 28px rgba(23, 35, 59, 0.25),
+    inset 8px 10px 18px rgba(255, 255, 255, 0.35),
+    0 26px 42px -16px rgba(66, 133, 244, 0.45);
+}
+
+.orb-red {
+  background: radial-gradient(circle at 30% 28%, #FF9B91 0%, #EA4335 50%, #B3261E 100%);
+  box-shadow:
+    inset -10px -14px 24px rgba(23, 35, 59, 0.25),
+    inset 6px 8px 14px rgba(255, 255, 255, 0.35),
+    0 22px 36px -14px rgba(234, 67, 53, 0.45);
+}
+
+.orb-yellow {
+  background: radial-gradient(circle at 32% 26%, #FFE38A 0%, #FBBC05 55%, #C98A00 100%);
+  box-shadow:
+    inset -10px -14px 22px rgba(120, 74, 0, 0.28),
+    inset 8px 10px 16px rgba(255, 255, 255, 0.5),
+    0 20px 34px -14px rgba(251, 188, 5, 0.42);
+}
+
+.orb-green {
+  background: radial-gradient(circle at 30% 28%, #85E09D 0%, #34A853 52%, #1B6E34 100%);
+  box-shadow:
+    inset -10px -14px 22px rgba(14, 56, 27, 0.28),
+    inset 6px 8px 14px rgba(255, 255, 255, 0.38),
+    0 22px 34px -14px rgba(52, 168, 83, 0.42);
+}
+
+.cube-surface {
+  background: linear-gradient(145deg, #FFFFFF 0%, #EDF2FA 100%);
+  box-shadow:
+    inset 2px 2px 6px rgba(255, 255, 255, 0.9),
+    inset -6px -8px 18px rgba(23, 35, 59, 0.08),
+    0 28px 50px -20px rgba(23, 35, 59, 0.22);
+}
+
+.cube-navy {
+  background: linear-gradient(145deg, #253657 0%, #17233B 60%, #10192B 100%);
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.14),
+    inset -8px -10px 22px rgba(0, 0, 0, 0.35),
+    0 26px 46px -18px rgba(16, 25, 43, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
